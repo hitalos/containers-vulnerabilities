@@ -1,8 +1,8 @@
 {{ define "main" }}
 	<section>
-		{{ with .Params.data }}
+		{{- with .Params.data }}
 			<h2>{{ .type }}: {{ .name }}</h2>
-			{{ partial "containers" . }}
-		{{ end }}
+			{{- partial "containers" . }}
+		{{ end -}}
 	</section>
 {{- end }}

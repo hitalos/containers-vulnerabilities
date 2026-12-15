@@ -30,22 +30,22 @@
 			<th>Count</th>
 		</tr>
 	</thead>
-	{{ $containers := slice }}
-	{{ with .containers }}
-		{{ range . }}
-			{{ $count := slice }}
-			{{ range (index hugo.Data.grype (replace .imageID "/" "_")) }}
-				{{ $count = $count | append (upper .id) }}
-			{{ end }}
-			{{ range (index hugo.Data.trivy (replace .imageID "/" "_")) }}
-				{{ $count = $count | append (upper .id) }}
-			{{ end }}
-			{{ $count = $count | uniq }}
+	{{ $containers := slice -}}
+	{{ with .containers -}}
+		{{ range . -}}
+			{{ $count := slice -}}
+			{{ range (index hugo.Data.grype (replace .imageID "/" "_")) -}}
+				{{ $count = $count | append (upper .id) -}}
+			{{- end -}}
+			{{ range (index hugo.Data.trivy (replace .imageID "/" "_")) -}}
+				{{ $count = $count | append (upper .id) -}}
+			{{- end -}}
+			{{ $count = $count | uniq -}}
 			{{ $containers = $containers | append (dict "container" . "count" (len $count)) }}
-		{{ end }}
+		{{- end }}
 		<tbody>
-			{{- range (sort $containers "count" "desc")}}
-				{{ $c := index . "container" }}
+			{{ range (sort $containers "count" "desc") -}}
+				{{ $c := index . "container" -}}
 				<tr>
 					<td>{{ $c.name }}</td>
 					<td>{{ $c.image }}</td>
